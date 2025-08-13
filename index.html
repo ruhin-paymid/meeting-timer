@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Zone Meeting Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⏰ Time Zone Meeting Tracker</h1>
+            <p>Track meeting times across different time zones</p>
+        </header>
+
+        <div class="time-tracker">
+            <div class="time-section">
+                <div class="time-card">
+                    <h2>🏠 My Time</h2>
+                    <div class="time-input-group">
+                        <label for="my-time">Set Your Local Time:</label>
+                        <input type="datetime-local" id="my-time" class="time-input">
+                    </div>
+                    <div class="timezone-group">
+                        <label for="my-timezone">Your Time Zone:</label>
+                        <select id="my-timezone" class="timezone-select">
+                            <option value="UTC">UTC (GMT+0)</option>
+                            <option value="America/New_York">Eastern Time (GMT-5/-4)</option>
+                            <option value="America/Chicago">Central Time (GMT-6/-5)</option>
+                            <option value="America/Denver">Mountain Time (GMT-7/-6)</option>
+                            <option value="America/Los_Angeles">Pacific Time (GMT-8/-7)</option>
+                            <option value="Europe/London">London (GMT+0/+1)</option>
+                            <option value="Europe/Paris">Paris (GMT+1/+2)</option>
+                            <option value="Europe/Berlin">Berlin (GMT+1/+2)</option>
+                            <option value="Asia/Tokyo">Tokyo (GMT+9)</option>
+                            <option value="Asia/Shanghai">Shanghai (GMT+8)</option>
+                            <option value="Asia/Kolkata">India (GMT+5:30)</option>
+                            <option value="Asia/Dubai">Dubai (GMT+4)</option>
+                            <option value="Asia/Dhaka" selected>Dhaka (GMT+6)</option>
+                            <option value="Australia/Sydney">Sydney (GMT+10/+11)</option>
+                            <option value="Pacific/Auckland">Auckland (GMT+12/+13)</option>
+                        </select>
+                    </div>
+                    <div class="current-time" id="my-current-time">
+                        <strong>Current: </strong><span id="my-time-display">--:--</span>
+                    </div>
+                    <div class="clock-container">
+                        <div class="analog-clock" id="my-clock">
+                            <div class="clock-face">
+                                <div class="hour-markers">
+                                    <div class="marker marker-12">12</div>
+                                    <div class="marker marker-1">1</div>
+                                    <div class="marker marker-2">2</div>
+                                    <div class="marker marker-3">3</div>
+                                    <div class="marker marker-4">4</div>
+                                    <div class="marker marker-5">5</div>
+                                    <div class="marker marker-6">6</div>
+                                    <div class="marker marker-7">7</div>
+                                    <div class="marker marker-8">8</div>
+                                    <div class="marker marker-9">9</div>
+                                    <div class="marker marker-10">10</div>
+                                    <div class="marker marker-11">11</div>
+                                </div>
+                                <div class="clock-hands">
+                                    <div class="hand hour-hand" id="my-hour-hand"></div>
+                                    <div class="hand minute-hand" id="my-minute-hand"></div>
+                                    <div class="hand second-hand" id="my-second-hand"></div>
+                                    <div class="center-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clock-label">Live Time</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="time-difference">
+                <div class="difference-display">
+                    <span id="time-difference">Time Difference: --</span>
+                </div>
+                <div class="sync-arrow">⇄</div>
+            </div>
+
+            <div class="time-section">
+                <div class="time-card">
+                    <h2>🤝 Meeting Time</h2>
+                    <div class="time-input-group">
+                        <label for="meeting-time">Set Meeting Time:</label>
+                        <input type="datetime-local" id="meeting-time" class="time-input">
+                    </div>
+                    <div class="timezone-group">
+                        <label for="client-timezone">Client's Time Zone:</label>
+                        <select id="client-timezone" class="timezone-select">
+                            <option value="UTC">UTC (GMT+0)</option>
+                            <option value="America/New_York" selected>Eastern Time (GMT-5/-4)</option>
+                            <option value="America/Chicago">Central Time (GMT-6/-5)</option>
+                            <option value="America/Denver">Mountain Time (GMT-7/-6)</option>
+                            <option value="America/Los_Angeles">Pacific Time (GMT-8/-7)</option>
+                            <option value="Europe/London">London (GMT+0/+1)</option>
+                            <option value="Europe/Paris">Paris (GMT+1/+2)</option>
+                            <option value="Europe/Berlin">Berlin (GMT+1/+2)</option>
+                            <option value="Asia/Tokyo">Tokyo (GMT+9)</option>
+                            <option value="Asia/Shanghai">Shanghai (GMT+8)</option>
+                            <option value="Asia/Kolkata">India (GMT+5:30)</option>
+                            <option value="Asia/Dubai">Dubai (GMT+4)</option>
+                            <option value="Asia/Dhaka">Dhaka (GMT+6)</option>
+                            <option value="Australia/Sydney">Sydney (GMT+10/+11)</option>
+                            <option value="Pacific/Auckland">Auckland (GMT+12/+13)</option>
+                        </select>
+                    </div>
+                    <div class="current-time" id="client-current-time">
+                        <strong>Meeting Time: </strong><span id="client-time-display">--:--</span>
+                    </div>
+                    <div class="clock-container">
+                        <div class="analog-clock" id="client-clock">
+                            <div class="clock-face">
+                                <div class="hour-markers">
+                                    <div class="marker marker-12">12</div>
+                                    <div class="marker marker-1">1</div>
+                                    <div class="marker marker-2">2</div>
+                                    <div class="marker marker-3">3</div>
+                                    <div class="marker marker-4">4</div>
+                                    <div class="marker marker-5">5</div>
+                                    <div class="marker marker-6">6</div>
+                                    <div class="marker marker-7">7</div>
+                                    <div class="marker marker-8">8</div>
+                                    <div class="marker marker-9">9</div>
+                                    <div class="marker marker-10">10</div>
+                                    <div class="marker marker-11">11</div>
+                                </div>
+                                <div class="clock-hands">
+                                    <div class="hand hour-hand" id="client-hour-hand"></div>
+                                    <div class="hand minute-hand" id="client-minute-hand"></div>
+                                    <div class="hand second-hand" id="client-second-hand"></div>
+                                    <div class="center-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clock-label">Live Time</div>
+                    </div>
+                    <div class="meeting-info">
+                        <p id="meeting-date">Date: --</p>
+                        <p id="meeting-status" class="status-indicator">Select a time to start</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <button id="set-current-time" class="action-btn">📅 Set Current Time</button>
+            <button id="reset-times" class="action-btn">🔄 Reset</button>
+        </div>
+
+        <div class="info-panel">
+            <h3>💡 How to use:</h3>
+            <ul>
+                <li>Set your local time using the date/time picker</li>
+                <li>Select your time zone from the dropdown</li>
+                <li>Choose your client's time zone</li>
+                <li>The meeting time will automatically convert and display</li>
+                <li>Use "Set Current Time" to quickly use the current time</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
